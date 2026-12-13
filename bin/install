@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# shellcheck source=SCRIPTDIR/../lib/utils.bash
+source "$(dirname "${BASH_SOURCE[0]}")/../lib/utils.bash"
+
+[[ "${ASDF_INSTALL_TYPE}" == version ]] || fail "only released versions can be installed, not refs"
+
+if ! {
+	mkdir -p "${ASDF_INSTALL_PATH}/bin" &&
+		cp "${ASDF_DOWNLOAD_PATH}/egctl" "${ASDF_INSTALL_PATH}/bin/egctl" &&
+		"${ASDF_INSTALL_PATH}/bin/egctl" version --remote=false >/dev/null
+}; then
+	rm -rf "${ASDF_INSTALL_PATH}"
+	fail "installing egctl ${ASDF_INSTALL_VERSION} failed"
+fi

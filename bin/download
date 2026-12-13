@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# shellcheck source=SCRIPTDIR/../lib/utils.bash
+source "$(dirname "${BASH_SOURCE[0]}")/../lib/utils.bash"
+
+[[ "${ASDF_INSTALL_TYPE}" == version ]] || fail "only released versions can be installed, not refs"
+
+version="${ASDF_INSTALL_VERSION}"
+[[ "$version" != v* ]] || fail "write the version without the leading v: ${version#v}"
+asset="egctl_v${version}_$(platform_os)_$(platform_arch).tar.gz"
+url="https://github.com/${REPO}/releases/download/v${version}/${asset}"
+
+digest="$(asset_digest "$version" "$asset")"
+fetch_verified_egctl "$url" "$digest" "${ASDF_DOWNLOAD_PATH}"
