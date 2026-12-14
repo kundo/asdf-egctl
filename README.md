@@ -42,9 +42,3 @@ release: the digest comes from the same GitHub release as the tarball.
 ```shell
 bash test/fetch_verified_egctl.bash
 ```
-
-## Why this exists
-
-Kundo's `kops gateway` needs `egctl` of exactly the Envoy Gateway chart version. The only other
-asdf plugin for egctl is not in the asdf plugin registry, has a single unknown owner, and does
-not verify downloads. This plugin is small enough to read in a few minutes.
