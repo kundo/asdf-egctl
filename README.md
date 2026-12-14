@@ -20,6 +20,28 @@ egctl 1.10.1
 
 `egctl v1.10.1` fails with a message that says so. Release candidates are not listed.
 
+## Tab completion
+
+`egctl completion zsh` (or `bash`, `fish`, `powershell`) prints a completion script. The asdf shim
+runs egctl only where a version is set, and elsewhere it prints "No version is set for command
+egctl" with exit status 0, so `eval "$(egctl completion zsh)"` in `.zshrc` breaks silently when the
+shell starts outside such a directory. Generate the script once in a directory that sets a version
+instead:
+
+```shell
+mkdir -p ~/.cache/zsh
+egctl completion zsh > ~/.cache/zsh/egctl-completion.zsh
+```
+
+and source it in `.zshrc`, after `compinit`:
+
+```shell
+[[ -f ~/.cache/zsh/egctl-completion.zsh ]] && source ~/.cache/zsh/egctl-completion.zsh
+```
+
+The script calls `egctl __complete` on each Tab, so it follows the version asdf selects in the
+current directory and does not need to be regenerated when the version changes.
+
 ## Requirements
 
 bash, git, curl, tar, jq, and `sha256sum` or `shasum`.
